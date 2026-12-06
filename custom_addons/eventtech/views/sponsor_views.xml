@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_eventtech_sponsor_list" model="ir.ui.view">
+        <field name="name">eventtech.sponsor.list</field>
+        <field name="model">eventtech.sponsor</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="event_id"/>
+                <field name="level"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_eventtech_sponsor_form" model="ir.ui.view">
+        <field name="name">eventtech.sponsor.form</field>
+        <field name="model">eventtech.sponsor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="event_id"/>
+                        <field name="level"/>
+                        <field name="amount"/>
+                        <field name="website"/>
+                        <field name="email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_eventtech_sponsor" model="ir.actions.act_window">
+        <field name="name">Sponsors</field>
+        <field name="res_model">eventtech.sponsor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

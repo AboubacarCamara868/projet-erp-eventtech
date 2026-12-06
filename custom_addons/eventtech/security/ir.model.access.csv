@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_eventtech_sponsor,eventtech.sponsor,model_eventtech_sponsor,base.group_user,1,1,1,1
+access_eventtech_speaker,eventtech.speaker,model_eventtech_speaker,base.group_user,1,1,1,1
