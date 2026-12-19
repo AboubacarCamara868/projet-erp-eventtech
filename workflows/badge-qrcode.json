@@ -1,0 +1,171 @@
+{
+  "name": "EventTech - Badge QR Code",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inscription-evenement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -912,
+        32
+      ],
+      "id": "17962ffa-ca11-4c42-ae52-f46c50a8b7b8",
+      "name": "Webhook",
+      "webhookId": "c099778a-1c70-4bb3-8488-4f3a8139a2cf"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=EVT-{{ $json.id }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "qrcode"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -592,
+        32
+      ],
+      "id": "b558e880-7029-44a3-acc3-4d01467619cf",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "html": "<div style=\"width:420px;border:3px solid #1a237e;border-radius:16px;font-family:Arial,sans-serif;text-align:center;padding:24px;background:#ffffff;\">\n  <h2 style=\"color:#1a237e;margin:0;\">{{ $('Get a record').item.json.event_id[1] }}</h2>\n  <p style=\"color:#888;margin:4px 0 20px;letter-spacing:2px;\">BADGE {{ $('Get a record').item.json.event_ticket_id ? $('Get a record').item.json.event_ticket_id[1] : 'PARTICIPANT' }}</p>\n  <h1 style=\"margin:0;\">{{ $('Get a record').item.json.name }}</h1>\n  <p style=\"color:#555;\">{{ $('Get a record').item.json.email }}</p>\n  <img src=\"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=EVT-{{ $('Get a record').item.json.id }}\" width=\"200\" height=\"200\" alt=\"QR Code\" />\n  <p style=\"font-family:monospace;color:#1a237e;\">EVT-{{ $('Get a record').item.json.id }}</p>\n</div>"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        32
+      ],
+      "id": "27e9aa74-8433-4762-a3cc-7477066290cc",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "fromEmail": "aminatatraore0215@gmail.com",
+        "toEmail": "={{ $('Get a record').item.json.email }}",
+        "subject": "=Votre badge - {{ $('Get a record').item.json.event_id[1] }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        32
+      ],
+      "id": "2adf0049-9b7e-439b-9e01-92ecb435d47c",
+      "name": "Send an Email",
+      "webhookId": "d9342f7d-84b9-45ea-8be6-22da49b5fac2",
+      "credentials": {
+        "smtp": {
+          "id": "quN8F6mZSBmvox7G",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "custom",
+        "operation": "get",
+        "customResource": {
+          "__rl": true,
+          "value": "=event.registration",
+          "mode": "id"
+        },
+        "recordId": {
+          "__rl": true,
+          "value": "={{ $('Webhook').item.json.body.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        -720,
+        32
+      ],
+      "id": "5ba943ab-feee-4ce0-a52a-11c771a5fe5e",
+      "name": "Get a record",
+      "credentials": {
+        "odooApi": {
+          "id": "VNom2hqR343bN9BQ",
+          "name": "Odoo account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "07a3d092-0422-4e06-8a3b-ae26a2749ee1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ee26f01a2bf660b7d5e93909c5c61bb0b22dde445e089761f407ed1ff4b09f8c"
+  },
+  "nodeGroups": [],
+  "id": "XJRwsLMP1867kJkN",
+  "tags": []
+}
