@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== JOURNAL DES ACCÈS ===================== -->
+    <record id="view_eventtech_access_log_list" model="ir.ui.view">
+        <field name="name">eventtech.access.log.list</field>
+        <field name="model">eventtech.access.log</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-success="result == 'granted'"
+                  decoration-warning="result == 'duplicate'"
+                  decoration-danger="result == 'denied'">
+                <field name="scan_datetime"/>
+                <field name="attendee_name"/>
+                <field name="event_id"/>
+                <field name="scan_point"/>
+                <field name="stand_id"/>
+                <field name="result" widget="badge"/>
+                <field name="message"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_eventtech_access_log_form" model="ir.ui.view">
+        <field name="name">eventtech.access.log.form</field>
+        <field name="model">eventtech.access.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="scan_datetime"/>
+                            <field name="registration_id"/>
+                            <field name="attendee_name"/>
+                            <field name="event_id"/>
+                        </group>
+                        <group>
+                            <field name="scan_point"/>
+                            <field name="stand_id"/>
+                            <field name="result"/>
+                            <field name="message"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_eventtech_access_log_search" model="ir.ui.view">
+        <field name="name">eventtech.access.log.search</field>
+        <field name="model">eventtech.access.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="attendee_name"/>
+                <field name="event_id"/>
+                <field name="stand_id"/>
+                <filter name="granted" string="Autorisés" domain="[('result', '=', 'granted')]"/>
+                <filter name="denied" string="Refusés" domain="[('result', '=', 'denied')]"/>
+                <filter name="duplicate" string="Doublons" domain="[('result', '=', 'duplicate')]"/>
+                <group>
+                    <filter name="group_event" string="Événement" context="{'group_by': 'event_id'}"/>
+                    <filter name="group_result" string="Résultat" context="{'group_by': 'result'}"/>
+                    <filter name="group_point" string="Point de scan" context="{'group_by': 'scan_point'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_eventtech_access_log" model="ir.actions.act_window">
+        <field name="name">Journal des accès</field>
+        <field name="res_model">eventtech.access.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===================== SCANNER (wizard) ===================== -->
+    <record id="view_eventtech_checkin_wizard_form" model="ir.ui.view">
+        <field name="name">eventtech.checkin.wizard.form</field>
+        <field name="model">eventtech.checkin.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-success" role="alert"
+                     invisible="last_result != 'granted'">
+                    <strong>✔ <field name="last_message" readonly="1" nolabel="1" class="oe_inline"/></strong>
+                </div>
+                <div class="alert alert-warning" role="alert"
+                     invisible="last_result != 'duplicate'">
+                    <strong>⚠ Déjà scanné</strong>
+                </div>
+                <div class="alert alert-danger" role="alert"
+                     invisible="last_result != 'denied'">
+                    <strong>✘ Refusé</strong>
+                </div>
+                <group>
+                    <field name="last_result" invisible="1"/>
+                    <field name="last_message" invisible="last_result in (False, 'granted')"/>
+                    <field name="event_id"/>
+                    <field name="stand_id"/>
+                    <field name="token" default_focus="1" placeholder="Scannez le QR Code puis Entrée"/>
+                </group>
+                <footer>
+                    <button name="action_scan" string="Valider le scan" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Fermer" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_eventtech_checkin_wizard" model="ir.actions.act_window">
+        <field name="name">Scanner de QR Code</field>
+        <field name="res_model">eventtech.checkin.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ===================== QR CODE SUR L'INSCRIPTION ===================== -->
+    <record id="view_event_registration_form_eventtech" model="ir.ui.view">
+        <field name="name">event.registration.form.eventtech</field>
+        <field name="model">event.registration</field>
+        <field name="inherit_id" ref="event.view_event_registration_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Contrôle d'accès EventTech">
+                    <group>
+                        <field name="eventtech_qr_token"/>
+                        <field name="eventtech_checkin_date"/>
+                    </group>
+                    <group>
+                        <field name="eventtech_qr_html" nolabel="1" colspan="2"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== MENUS ===================== -->
+    <menuitem id="menu_eventtech_access_root" name="Contrôle d'accès"
+              parent="event.event_main_menu" sequence="70"/>
+    <menuitem id="menu_eventtech_checkin" name="Scanner un QR Code"
+              parent="menu_eventtech_access_root"
+              action="action_eventtech_checkin_wizard" sequence="10"/>
+    <menuitem id="menu_eventtech_access_log" name="Journal des accès"
+              parent="menu_eventtech_access_root"
+              action="action_eventtech_access_log" sequence="20"/>
+</odoo>
