@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== STANDS ===================== -->
+    <record id="view_eventtech_stand_list" model="ir.ui.view">
+        <field name="name">eventtech.stand.list</field>
+        <field name="model">eventtech.stand</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'confirmed'"
+                  decoration-warning="state == 'reserved'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="event_id"/>
+                <field name="zone"/>
+                <field name="surface"/>
+                <field name="price"/>
+                <field name="exhibitor_id"/>
+                <field name="visit_count"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_eventtech_stand_form" model="ir.ui.view">
+        <field name="name">eventtech.stand.form</field>
+        <field name="model">eventtech.stand</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_reserve" string="Réserver" type="object"
+                            class="btn-primary" invisible="state != 'available'"/>
+                    <button name="action_confirm" string="Confirmer" type="object"
+                            class="btn-primary" invisible="state != 'reserved'"/>
+                    <button name="action_cancel" string="Annuler" type="object"
+                            invisible="state in ('cancelled', 'available')"/>
+                    <button name="action_reset" string="Remettre disponible" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="available,reserved,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_visits" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="visit_count" widget="statinfo" string="Visites"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du stand"/></h1>
+                    </div>
+                    <group>
+                        <group string="Emplacement">
+                            <field name="event_id"/>
+                            <field name="code"/>
+                            <field name="zone"/>
+                            <field name="surface"/>
+                        </group>
+                        <group string="Exposant &amp; tarif">
+                            <field name="exhibitor_id"/>
+                            <field name="contact_email"/>
+                            <field name="contact_phone"/>
+                            <field name="price"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description / équipements">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_eventtech_stand_search" model="ir.ui.view">
+        <field name="name">eventtech.stand.search</field>
+        <field name="model">eventtech.stand</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="exhibitor_id"/>
+                <field name="event_id"/>
+                <filter name="available" string="Disponibles" domain="[('state', '=', 'available')]"/>
+                <filter name="reserved" string="Réservés" domain="[('state', '=', 'reserved')]"/>
+                <filter name="confirmed" string="Confirmés" domain="[('state', '=', 'confirmed')]"/>
+                <group>
+                    <filter name="group_event" string="Événement" context="{'group_by': 'event_id'}"/>
+                    <filter name="group_zone" string="Zone" context="{'group_by': 'zone'}"/>
+                    <filter name="group_state" string="Statut" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_eventtech_stand" model="ir.actions.act_window">
+        <field name="name">Stands</field>
+        <field name="res_model">eventtech.stand</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créez votre premier stand</p>
+            <p>Un stand est rattaché à un événement et peut être attribué à un exposant.</p>
+        </field>
+    </record>
+
+    <!-- ===================== MENUS ===================== -->
+    <menuitem id="menu_eventtech_stands" name="Stands"
+              parent="event.event_main_menu" action="action_eventtech_stand" sequence="60"/>
+</odoo>

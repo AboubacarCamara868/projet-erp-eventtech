@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Droits d'accès (en XML pour ne pas entrer en conflit avec le ir.model.access.csv d'Assanatou) -->
+    <record id="access_eventtech_stand_manager" model="ir.model.access">
+        <field name="name">eventtech.stand manager</field>
+        <field name="model_id" ref="model_eventtech_stand"/>
+        <field name="group_id" ref="event.group_event_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_eventtech_stand_desk" model="ir.model.access">
+        <field name="name">eventtech.stand desk (lecture)</field>
+        <field name="model_id" ref="model_eventtech_stand"/>
+        <field name="group_id" ref="event.group_event_registration_desk"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_eventtech_access_log_manager" model="ir.model.access">
+        <field name="name">eventtech.access.log manager</field>
+        <field name="model_id" ref="model_eventtech_access_log"/>
+        <field name="group_id" ref="event.group_event_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_eventtech_access_log_desk" model="ir.model.access">
+        <field name="name">eventtech.access.log desk</field>
+        <field name="model_id" ref="model_eventtech_access_log"/>
+        <field name="group_id" ref="event.group_event_registration_desk"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+        <record id="access_eventtech_checkin_wizard_manager" model="ir.model.access">
+        <field name="name">eventtech.checkin.wizard manager</field>
+        <field name="model_id" ref="model_eventtech_checkin_wizard"/>
+        <field name="group_id" ref="event.group_event_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_eventtech_checkin_wizard_desk" model="ir.model.access">
+        <field name="name">eventtech.checkin.wizard desk</field>
+        <field name="model_id" ref="model_eventtech_checkin_wizard"/>
+        <field name="group_id" ref="event.group_event_registration_desk"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>
