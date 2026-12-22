@@ -135,7 +135,7 @@
 
     <!-- ===================== MENUS ===================== -->
     <menuitem id="menu_eventtech_access_root" name="Contrôle d'accès"
-              parent="event.event_main_menu" sequence="70"/>
+          parent="menu_eventtech_root" sequence="40"/>
     <menuitem id="menu_eventtech_checkin" name="Scanner un QR Code"
               parent="menu_eventtech_access_root"
               action="action_eventtech_checkin_wizard" sequence="10"/>
