@@ -106,6 +106,7 @@
     </record>
 
     <!-- ===================== MENUS ===================== -->
+    
     <menuitem id="menu_eventtech_stands" name="Stands"
-              parent="event.event_main_menu" action="action_eventtech_stand" sequence="60"/>
+          parent="menu_eventtech_root" action="action_eventtech_stand" sequence="30"/>          
 </odoo>
